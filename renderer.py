@@ -7,7 +7,7 @@ assets = load_all_assets()
 
 def draw(window, player, tiles, background_tiles, metalls, metall_bullets, items, spikes, bladers, game_over, game_font):
     window.fill((20, 18, 167))
-    window.blit(assets['background'], (0, 80))
+    window.blit(assets['background'], (-10, 0))
 
     for tile in background_tiles:
         if tile.x > GAME_WIDTH:
