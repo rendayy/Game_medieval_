@@ -55,3 +55,43 @@ OPTIMIZED_GAME_MAP1 = [
     [-1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, 6, 0, 0, 0, 0, 6, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, 6, 0, 0, 0, 0, 6, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, 6, 0, 0, 0, 0, 7, 0, 0, 7, 0, 0, 7, 0, 0, 8, 8, 8, 7, 8, 7, 8, 8, 8, 2, -1, 6, 0, 0, 0, 0, 1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2, -1, -2],
     [-3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, 6, 0, 0, 0, 0, 6, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, 6, 0, 0, 0, 0, 6, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, 6, 0, 0, 0, 0, 7, 0, 0, 7, 0, 0, 7, 0, 0, 5, 5, 5, 5, 5, 5, 5, 5, 5, -4, -3, 6, 0, 0, 0, 0, 3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4, -3, -4],
 ]
+
+# List of levels - append more optimized maps here to add levels
+LEVELS = [
+    OPTIMIZED_GAME_MAP1,
+]
+
+
+# Tutup lubang di tepi map dengan tile wall (6) supaya jalan tidak terbuka
+def _close_map_edges(map_data):
+    if not map_data:
+        return
+    # pastikan semua baris memiliki panjang yang sama
+    max_w = max((len(r) for r in map_data if r), default=0)
+    if max_w == 0:
+        return
+
+    # pad baris yang lebih pendek dengan wall agar indeks konsisten
+    for i, r in enumerate(map_data):
+        if len(r) < max_w:
+            r.extend([6] * (max_w - len(r)))
+
+    # hanya tutup kolom kiri dan kanan untuk setiap baris (jangan ubah atas/bawah)
+    for r in map_data:
+        if not r:
+            # jika baris kosong, pad dengan wall sehingga indeks valid
+            r.extend([6] * max_w)
+        r[0] = 6
+        r[-1] = 6
+
+
+# Terapkan untuk semua peta yang ada
+try:
+    _close_map_edges(GAME_MAP1)
+except NameError:
+    pass
+
+try:
+    _close_map_edges(OPTIMIZED_GAME_MAP1)
+except NameError:
+    pass
