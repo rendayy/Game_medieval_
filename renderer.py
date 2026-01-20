@@ -5,7 +5,7 @@ from assets import load_all_assets
 # Load assets once
 assets = load_all_assets()
 
-def draw(window, player, tiles, background_tiles, metalls, metall_bullets, items, spikes, bladers, game_over, game_font):
+def draw(window, player, tiles, background_tiles, metalls, metall_bullets, items, spikes, bladers, game_over, game_finished, game_font):
     window.fill((20, 18, 167))
     window.blit(assets['background'], (-10, 0))
 
@@ -67,3 +67,8 @@ def draw(window, player, tiles, background_tiles, metalls, metall_bullets, items
         window.blit(text_surface, (GAME_WIDTH/8, GAME_HEIGHT/2))
         text_surface = game_font.render("Press [Enter] to Restart", False, "white")
         window.blit(text_surface, (GAME_WIDTH/8, GAME_HEIGHT/2 + TILE_SIZE))
+    if game_finished:
+        text_surface = game_font.render("Level Complete!", False, "white")
+        window.blit(text_surface, (GAME_WIDTH/3, GAME_HEIGHT/2 - TILE_SIZE))
+        text_surface = game_font.render("[Enter] Next Level  |  [R] Retry", False, "white")
+        window.blit(text_surface, (GAME_WIDTH/6, GAME_HEIGHT/2))

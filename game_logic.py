@@ -9,16 +9,22 @@ def append_tiles(map_code, tile):
     else:
         return 'foreground'
 
-def create_map():
+def create_map(game_map=None):
+    """Create map structures from the provided `game_map`.
+    If `game_map` is None, fall back to tile_map.OPTIMIZED_GAME_MAP1 for compatibility.
+    """
+    if game_map is None:
+        game_map = tile_map.OPTIMIZED_GAME_MAP1
+
     tiles = []
     background_tiles = []
     metalls = []
     bladers = []
     spikes = []
     
-    for column in range(len(tile_map.OPTIMIZED_GAME_MAP1[0])):
-        for row in range(len(tile_map.OPTIMIZED_GAME_MAP1)):
-            map_code = tile_map.OPTIMIZED_GAME_MAP1[row][column]
+    for column in range(len(game_map[0])):
+        for row in range(len(game_map)):
+            map_code = game_map[row][column]
             x = column * TILE_SIZE
             y = row * TILE_SIZE
             if map_code == 0: #empty tile
